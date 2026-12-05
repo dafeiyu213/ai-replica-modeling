@@ -25,6 +25,16 @@ jobs:
       - name: Shell syntax
         run: bash -n install.sh
 
+      - name: Diagram is up to date
+        run: |
+          python scripts/make_diagram.py
+          if ! git diff --quiet -- assets/flow-light.svg assets/flow-dark.svg; then
+            echo "assets/flow-*.svg does not match scripts/make_diagram.py"
+            echo "fix: python3 scripts/make_diagram.py && git commit assets/"
+            exit 1
+          fi
+          echo "diagram in sync with its generator"
+
       - name: Smoke test the workflow scripts
         run: |
           set -e

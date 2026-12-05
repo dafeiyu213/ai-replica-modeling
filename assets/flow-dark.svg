@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="372" viewBox="0 0 1240 372" role="img" aria-label="六步还原建模流程：参考图入库与标定、部件清单拆分、1:1 单件建模、局部坐标拼装、多视角对照验收、一版一改">
+<rect x="0" y="0" width="1240" height="372" rx="16" fill="#0d1117" stroke="#30363d"/>
+<text x="42" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#e6edf3">六步还原建模流程</text>
+<text x="42" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#8b949e">先取证，再拆件，再按真实尺寸逐件造，再装配，再多视角挑错，最后只改一处</text>
+<text x="1198" y="50" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#6e7681">输入：参考图片　·　输出：1:1 模型 + 验收证据</text>
+<rect x="42" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="72" cy="126" r="14" fill="#4c8dff"/>
+<text x="72" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">1</text>
+<text x="96" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">参考图入库与标定</text>
+<text x="96" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">INTAKE</text>
+<line x1="58" y1="166" x2="202" y2="166" stroke="#30363d"/>
+<text x="58" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="58" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">覆盖矩阵无空格</text>
+<text x="58" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">双锚点交叉互校</text>
+<rect x="238" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="268" cy="126" r="14" fill="#4c8dff"/>
+<text x="268" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">2</text>
+<text x="292" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">部件清单拆分</text>
+<text x="292" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">DECOMPOSE</text>
+<line x1="254" y1="166" x2="398" y2="166" stroke="#30363d"/>
+<text x="254" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="254" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">每件都有尺寸出处</text>
+<text x="254" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">缺出处不许定尺寸</text>
+<rect x="434" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="464" cy="126" r="14" fill="#4c8dff"/>
+<text x="464" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">3</text>
+<text x="488" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">1:1 单件建模</text>
+<text x="488" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">BUILD</text>
+<line x1="450" y1="166" x2="594" y2="166" stroke="#30363d"/>
+<text x="450" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="450" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">单件误差在容差内</text>
+<text x="450" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">原点在自己基准面</text>
+<rect x="630" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="660" cy="126" r="14" fill="#4c8dff"/>
+<text x="660" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">4</text>
+<text x="684" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">局部坐标拼装</text>
+<text x="684" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">ASSEMBLE</text>
+<line x1="646" y1="166" x2="790" y2="166" stroke="#30363d"/>
+<text x="646" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="646" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">冲突清单为空</text>
+<text x="646" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">或偏差已记录</text>
+<rect x="826" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="856" cy="126" r="14" fill="#4c8dff"/>
+<text x="856" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">5</text>
+<text x="880" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">多视角对照验收</text>
+<text x="880" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">VERIFY</text>
+<line x1="842" y1="166" x2="986" y2="166" stroke="#30363d"/>
+<text x="842" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="842" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">≥10 张、机位对齐</text>
+<text x="842" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">必须出自交付物本体</text>
+<rect x="1022" y="94" width="176" height="144" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="1052" cy="126" r="14" fill="#4c8dff"/>
+<text x="1052" y="126" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#0d1117">6</text>
+<text x="1076" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">一版一改</text>
+<text x="1076" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#6e7681">ITERATE</text>
+<line x1="1038" y1="166" x2="1182" y2="166" stroke="#30363d"/>
+<text x="1038" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#4c8dff">关卡</text>
+<text x="1038" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">一版只改一处</text>
+<text x="1038" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#8b949e">缓存键已更新</text>
+<path d="M 224 160 L 232 166 L 224 172" fill="none" stroke="#4c8dff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 420 160 L 428 166 L 420 172" fill="none" stroke="#4c8dff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 616 160 L 624 166 L 616 172" fill="none" stroke="#4c8dff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 812 160 L 820 166 L 812 172" fill="none" stroke="#4c8dff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1008 160 L 1016 166 L 1008 172" fill="none" stroke="#4c8dff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="270" width="1156" height="56" rx="12" fill="#161b22" stroke="#2a313a"/>
+<text x="66" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" letter-spacing="1.2" fill="#4c8dff">硬规则</text>
+<circle cx="130" cy="299" r="2.2" fill="#4c8dff" fill-opacity="0.55"/>
+<text x="140" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#8b949e">参考图是唯一事实来源</text>
+<circle cx="289.0" cy="299" r="2.2" fill="#4c8dff" fill-opacity="0.55"/>
+<text x="299.0" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#8b949e">每个数字追得到出处</text>
+<circle cx="436.5" cy="299" r="2.2" fill="#4c8dff" fill-opacity="0.55"/>
+<text x="446.5" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#8b949e">1:1 不整体缩放</text>
+<circle cx="563.3" cy="299" r="2.2" fill="#4c8dff" fill-opacity="0.55"/>
+<text x="573.3" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#8b949e">验收出自交付物本体</text>
+</svg>

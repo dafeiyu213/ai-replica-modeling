@@ -4,7 +4,7 @@
 Checks:
   1. SKILL.md frontmatter: name, description present; name matches directory
   2. Required files exist
-  3. Relative links in SKILL.md / README.md resolve
+  3. Relative links (markdown) and image sources (img/source) resolve
   4. No TODO placeholders left
   5. Every script under scripts/ compiles
 
@@ -24,6 +24,20 @@ from pathlib import Path
 REQUIRED = ["SKILL.md", "README.md", "LICENSE"]
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#][^)]*)\)")
+# README images are the most likely thing to rot silently: <img src>, <source srcset>
+IMG_RE = re.compile(r"<(?:img|source)\b[^>]*?\b(?:src|srcset)=\"([^\"]+)\"")
+
+
+def local_targets(text: str) -> list[str]:
+    """Every relative path referenced by the document, in markdown or raw HTML."""
+    found: list[str] = []
+    for target in LINK_RE.findall(text) + IMG_RE.findall(text):
+        target = target.split(" ")[0].split(",")[0].strip()
+        if not target or target.startswith(("http://", "https://", "mailto:", "#", "data:")):
+            continue
+        found.append(target[2:] if target.startswith("./") else target)
+    return found
+
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -80,20 +94,14 @@ def main() -> int:
         if "TODO" in text:
             errors.append("SKILL.md still contains TODO placeholders")
 
-        for target in LINK_RE.findall(text):
-            target = target.split(" ")[0].strip()
-            if target.startswith(("http://", "https://", "mailto:")):
-                continue
+        for target in local_targets(text):
             if not (root / target).exists():
                 errors.append(f"SKILL.md links to missing path: {target}")
 
     readme = root / "README.md"
     if readme.exists():
         text = readme.read_text(encoding="utf-8")
-        for target in LINK_RE.findall(text):
-            target = target.split(" ")[0].strip()
-            if target.startswith(("http://", "https://", "mailto:")):
-                continue
+        for target in local_targets(text):
             if not (root / target).exists():
                 errors.append(f"README.md links to missing path: {target}")
 

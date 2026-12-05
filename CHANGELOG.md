@@ -2,6 +2,12 @@
 
 All notable changes to this skill. One version, one change.
 
+## Unreleased
+
+- README 顶部加六步流程图：`assets/flow-light.svg` / `flow-dark.svg`，用 `<picture>` 跟随 GitHub 主题切换。
+- `scripts/make_diagram.py`：一张版式定义生成两份 SVG，杜绝浅色/深色漂移；CI 校验图与生成器一致。
+- `validate_skill.py` 增加图片源检查：README 里 `<img src>` / `<source srcset>` 指向不存在的文件会直接判 INVALID（此前只查 markdown 链接）。
+
 ## v1.0.0 — 2026-12-05
 
 首个可用版本。

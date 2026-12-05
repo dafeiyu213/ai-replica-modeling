@@ -9,6 +9,13 @@
 
 > 让 AI 照着参考图片复刻真实对象与场景：按真实尺寸建，并且能证明它像。
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+    <img src="assets/flow-light.svg" width="100%" alt="六步还原建模流程：① 参考图入库与标定 → ② 部件清单拆分 → ③ 1:1 单件建模 → ④ 局部坐标拼装 → ⑤ 多视角对照验收 → ⑥ 一版一改；每步都带出口关卡">
+  </picture>
+</p>
+
 ## 简介
 
 这是一个给 AI 用的**技能包（Skill）**，把「看图建模」这件靠手感的事，变成一条可检查的流水线。
@@ -123,10 +130,13 @@ Windows 上把 `python3` 换成 `python`。
 │   ├── init_project.py                项目骨架
 │   ├── audit_verification.py          验收证据审计
 │   ├── bump_version.py                升版快照
-│   └── validate_skill.py              技能包自检（CI 也用它）
-├── assets/templates/            # 可直接复制的表格模板
-│   ├── verification-table.md
-│   └── change-log-entry.md
+│   ├── validate_skill.py              技能包自检（CI 也用它）
+│   └── make_diagram.py                生成上面的流程图（浅色 + 深色两份）
+├── assets/
+│   ├── flow-light.svg / flow-dark.svg 六步流程图，由 make_diagram.py 生成
+│   └── templates/              # 可直接复制的表格模板
+│       ├── verification-table.md
+│       └── change-log-entry.md
 └── examples/
     └── canteen-case.md          # 完整案例：一次坐标误读如何演变成整栋反向
 ```

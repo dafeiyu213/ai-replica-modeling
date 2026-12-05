@@ -34,6 +34,7 @@
 
 ```bash
 python3 scripts/validate_skill.py . --repo
+python3 scripts/make_diagram.py        # 改了流程图版式后重跑，再提交 assets/
 python3 -m py_compile scripts/*.py
 bash -n install.sh
 ```
@@ -50,7 +51,7 @@ bash -n install.sh
 ```
 scripts/     工具
 references/  方法细则（编号顺序 = 六步顺序，07 为失败模式）
-assets/      可复制的模板
+assets/      可复制的模板 + 流程图（flow-*.svg 由 scripts/make_diagram.py 生成，不要手改）
 examples/    完整案例（可读，不作为规范）
 ```
 
@@ -72,3 +73,4 @@ examples/    完整案例（可读，不作为规范）
 - [ ] 脚本在样例项目上跑过，退出码符合预期
 - [ ] 没有引入特定软件/平台的硬依赖
 - [ ] `CHANGELOG.md` 已加一条
+- [ ] 改了 `assets/flow-*.svg` 时，是用 `make_diagram.py` 重新生成的（CI 会比对）
