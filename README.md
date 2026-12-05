@@ -55,7 +55,7 @@
 按 Agent Skill 的目录规范装到本机（WorkBuddy / Claude 等同构）：
 
 ```bash
-git clone https://github.com/dafeiyu213/ai-skill.git ~/.workbuddy/skills/reference-image-reconstruction
+git clone https://github.com/dafeiyu213/ai-replica-modeling.git ~/.workbuddy/skills/reference-image-reconstruction
 ```
 
 或直接把本仓库目录复制到 `~/.workbuddy/skills/reference-image-reconstruction`。重启会话后生效，说「按参考图还原这个建筑」即可触发。
