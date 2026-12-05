@@ -1,0 +1,10 @@
+versions/
+shots/
+reports/
+build/
+refs/*.psd
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.DS_Store
