@@ -1,9 +1,11 @@
 # AI 复刻建模 Skill
 
+[![validate](https://github.com/dafeiyu213/ai-replica-modeling/actions/workflows/validate.yml/badge.svg)](https://github.com/dafeiyu213/ai-replica-modeling/actions/workflows/validate.yml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![skill](https://img.shields.io/badge/format-Agent%20Skill-blue)](SKILL.md)
 [![python](https://img.shields.io/badge/python-3.8%2B-3776ab)](scripts/)
 [![deps](https://img.shields.io/badge/dependencies-none-lightgrey)](scripts/)
+[![release](https://img.shields.io/github/v/release/dafeiyu213/ai-replica-modeling)](https://github.com/dafeiyu213/ai-replica-modeling/releases)
 
 > 让 AI 照着参考图片复刻真实对象与场景：按真实尺寸建，并且能证明它像。
 
@@ -52,33 +54,49 @@
 
 ## 安装
 
-按 Agent Skill 的目录规范装到本机（WorkBuddy / Claude 等同构）：
+一条命令装到本机技能目录（WorkBuddy 默认；`--claude` 装到 Claude Code 的 `~/.claude/skills`）：
 
 ```bash
-git clone https://github.com/dafeiyu213/ai-replica-modeling.git ~/.workbuddy/skills/reference-image-reconstruction
+curl -fsSL https://raw.githubusercontent.com/dafeiyu213/ai-replica-modeling/main/install.sh | bash
 ```
 
-或直接把本仓库目录复制到 `~/.workbuddy/skills/reference-image-reconstruction`。重启会话后生效，说「按参考图还原这个建筑」即可触发。
+或先看再加执行，更稳妥：
 
-只在命令行用也可以，三个脚本独立可用，无需安装依赖。
+```bash
+git clone https://github.com/dafeiyu213/ai-replica-modeling.git /tmp/ai-replica-modeling
+bash /tmp/ai-replica-modeling/install.sh          # Windows 用 install.ps1
+```
+
+安装脚本做四件事：克隆到 `~/.workbuddy/skills/reference-image-reconstruction`、校验 frontmatter 与目录名一致、跑 `validate_skill.py`、提示重启。已安装过则 `--update` 原地 `git pull`，**不会删除任何文件**。
+
+Windows PowerShell：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+装好后重启会话（技能清单在启动时加载），说「按参考图还原这个建筑」即可触发。
+
+> 目录名必须是 `reference-image-reconstruction`，与 `SKILL.md` 的 `name` 一致。直接按仓库名克隆成 `ai-replica-modeling` 会导致名字不匹配，安装脚本已处理这一点。
 
 ## 快速开始
 
 ```bash
 # 1. 建项目骨架（refs/ parts/ build/ shots/ versions/ reports/ + 清单模板）
-python scripts/init_project.py ./my-project --name canteen3 --kind building --unit m
+python3 scripts/init_project.py ./my-project --name canteen3 --kind building --unit m
 
 # 2. 填三张表：参考图覆盖矩阵、尺度锚点、部件清单
 #    refs/manifest.csv · refs/anchors.md · parts.csv
 #    然后按第 3、4 步建模与装配
 
 # 3. 出图后审计证据是否齐全（张数 / 命名 / 视角覆盖 / 分辨率 / 清单回填）
-python scripts/audit_verification.py ./my-project
+python3 scripts/audit_verification.py ./my-project
 
 # 4. 一版一改：快照 + 变更日志 + 缓存键
-python scripts/bump_version.py ./my-project --note "修正大门朝向"
+python3 scripts/bump_version.py ./my-project --note "修正大门朝向"
 ```
 
+Windows 上把 `python3` 换成 `python`。
 `init_project.py` 按对象类型预置覆盖要求：`building` 12 张 / `interior` 10 张 / `product` 12 张 / `scene` 18 张。
 `audit_verification.py` 退出码：`0` 通过、`1` 有缺口、`2` 用法或环境错误，可直接接 CI。
 
@@ -91,6 +109,8 @@ python scripts/bump_version.py ./my-project --note "修正大门朝向"
 ├── LICENSE                      # MIT
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
+├── install.sh / install.ps1     # 一键安装 / 更新到技能目录
+├── .github/workflows/validate.yml   # CI：校验 + 冒烟测试
 ├── references/                  # 方法细则，按需加载
 │   ├── 01-intake-and-calibration.md   覆盖矩阵、机位登记、锚点反算、A/B/C 分级
 │   ├── 02-part-decomposition.md       拆分粒度、命名、预算、实例化
@@ -100,9 +120,10 @@ python scripts/bump_version.py ./my-project --note "修正大门朝向"
 │   ├── 06-versioning.md               版本链、缓存键、回滚、日志写法
 │   └── 07-failure-modes.md            16 个真实失败模式与识别特征
 ├── scripts/                     # 纯标准库，Python 3.8+
-│   ├── init_project.py
-│   ├── audit_verification.py
-│   └── bump_version.py
+│   ├── init_project.py                项目骨架
+│   ├── audit_verification.py          验收证据审计
+│   ├── bump_version.py                升版快照
+│   └── validate_skill.py              技能包自检（CI 也用它）
 ├── assets/templates/            # 可直接复制的表格模板
 │   ├── verification-table.md
 │   └── change-log-entry.md

@@ -1,0 +1,87 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate skill package
+        run: python scripts/validate_skill.py . --repo
+
+      - name: Compile scripts
+        run: python -m py_compile scripts/*.py
+
+      - name: Shell syntax
+        run: bash -n install.sh
+
+      - name: Smoke test the workflow scripts
+        run: |
+          set -e
+          WORK="$(mktemp -d)"
+          python scripts/init_project.py "$WORK/demo" --name demo --kind building --unit m
+          test -f "$WORK/demo/manifest.json"
+          test -f "$WORK/demo/parts.csv"
+
+          # synthetic evidence: 12 PNGs covering every required view
+          python - "$WORK/demo/shots" <<'PY'
+          import struct, sys, zlib
+          from pathlib import Path
+
+          out = Path(sys.argv[1])
+          out.mkdir(parents=True, exist_ok=True)
+
+          def png(path, w=64, h=36):
+              raw = b"".join(b"\x00" + b"\x80\x90\xa0" * w for _ in range(h))
+              def chunk(tag, data):
+                  body = tag + data
+                  return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+              ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
+              path.write_bytes(
+                  b"\x89PNG\r\n\x1a\n"
+                  + chunk(b"IHDR", ihdr)
+                  + chunk(b"IDAT", zlib.compress(raw))
+                  + chunk(b"IEND", b"")
+              )
+
+          names = ["01_front", "02_back", "03_side_left", "04_side_right", "05_top",
+                   "06_corner", "07_detail", "08_front", "09_top", "10_corner",
+                   "11_detail", "12_back"]
+          for n in names:
+              png(out / f"v0_{n}.png")
+          PY
+
+          printf 'front_01.jpg,0,-2,62,1.6,22,photo,A,front facade\n' >> "$WORK/demo/refs/manifest.csv"
+          printf 'DEMO_WALL_S,south wall,STRU,1,25x0.3x11.1,front_01/A,concrete,10,todo,4000\n' >> "$WORK/demo/parts.csv"
+
+          # with evidence: must PASS (exit 0)
+          python scripts/audit_verification.py "$WORK/demo"
+
+          python scripts/bump_version.py "$WORK/demo" --note "ci smoke" --no-copy
+          grep -q "ci smoke" "$WORK/demo/CHANGELOG.md"
+          grep -q '"version": 1' "$WORK/demo/manifest.json"
+
+      - name: Audit must fail on missing evidence
+        run: |
+          set -e
+          EMPTY="$(mktemp -d)"
+          python scripts/init_project.py "$EMPTY/none" --name none --kind interior --unit m
+          set +e
+          python scripts/audit_verification.py "$EMPTY/none"
+          code=$?
+          set -e
+          test "$code" -eq 1
+          echo "exit code 1 on empty evidence: confirmed"
+
+      - name: Report
+        run: echo "skill package validated"

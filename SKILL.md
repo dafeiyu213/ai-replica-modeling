@@ -130,16 +130,19 @@ agent_created: true
 
 ```bash
 # 建项目骨架（refs/ parts/ build/ shots/ versions/ reports/ + 清单模板）
-python scripts/init_project.py ./my-project --name "canteen3" --kind building --unit m
+python3 scripts/init_project.py ./my-project --name "canteen3" --kind building --unit m
 
 # 验收审计：张数、命名、覆盖缺口、分辨率一致性、成对比较
-python scripts/audit_verification.py ./my-project
+python3 scripts/audit_verification.py ./my-project
 
 # 升版：快照 + 变更日志骨架 + 缓存键
-python scripts/bump_version.py ./my-project --note "修正大门朝向"
+python3 scripts/bump_version.py ./my-project --note "修正大门朝向"
+
+# 校验技能包本身（frontmatter、链接、脚本可编译）
+python3 scripts/validate_skill.py . --repo
 ```
 
-三个脚本只用标准库，无第三方依赖；`audit_verification.py` 装了 Pillow 时会额外拼对比图。
+脚本只用标准库，Python 3.8+，无第三方依赖；`audit_verification.py` 装了 Pillow 时会额外拼对比图。Windows 上把 `python3` 换成 `python`。
 
 ## 目录约定（项目侧）
 

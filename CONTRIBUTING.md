@@ -33,7 +33,9 @@
 ## 脚本
 
 ```bash
+python3 scripts/validate_skill.py . --repo
 python3 -m py_compile scripts/*.py
+bash -n install.sh
 ```
 
 - **只用标准库**，Python 3.8+。需要第三方库的功能做成可选（`try: import PIL`）。
@@ -65,6 +67,7 @@ examples/    完整案例（可读，不作为规范）
 
 - [ ] 新增失败模式有识别特征
 - [ ] 文档术语与既有文档一致
+- [ ] `validate_skill.py` 通过（CI 也会跑）
 - [ ] 脚本 `py_compile` 通过
 - [ ] 脚本在样例项目上跑过，退出码符合预期
 - [ ] 没有引入特定软件/平台的硬依赖
