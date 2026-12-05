@@ -206,7 +206,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     for name, theme in THEMES.items():
         path = out / f"flow-{name}.svg"
-        path.write_text(render(theme), encoding="utf-8")
+        path.write_text(render(theme), encoding="utf-8", newline="\n")
         print(f"wrote {path} ({path.stat().st_size} bytes)")
     return 0
 
