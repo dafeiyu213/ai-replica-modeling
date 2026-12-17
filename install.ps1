@@ -30,6 +30,10 @@ $Target = Join-Path $Base $SkillName
 if (Test-Path (Join-Path $Target ".git")) {
     Write-Host "updating existing install: $Target"
     git -C $Target -c http.sslBackend=openssl -c http.version=HTTP/1.1 pull --ff-only
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "pull failed, keeping current copy (nothing deleted)" -ForegroundColor Yellow
+        exit 1
+    }
 } elseif ((Test-Path $Target) -and ((Get-ChildItem -Force $Target | Measure-Object).Count -gt 0)) {
     Write-Host "refuse: $Target exists and is not a git checkout" -ForegroundColor Red
     Write-Host "move it away first, or use -Dir to install elsewhere"
@@ -62,6 +66,10 @@ foreach ($candidate in @("python3", "python", "py")) {
 }
 if ($Python) {
     & $Python (Join-Path $Target "scripts\validate_skill.py") $Target
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "validation failed: $Target" -ForegroundColor Red
+        exit 1
+    }
 } else {
     Write-Host "python not found, skipped validation" -ForegroundColor Yellow
 }

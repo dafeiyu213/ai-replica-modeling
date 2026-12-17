@@ -98,6 +98,15 @@ def main() -> int:
             if not (root / target).exists():
                 errors.append(f"SKILL.md links to missing path: {target}")
 
+        # 参考文档不能成为孤岛：references/*.md 必须都在 SKILL.md 里被提到（markdown 链接或反引号路径均可）
+        refs_dir = root / "references"
+        if refs_dir.is_dir():
+            linked = set(local_targets(text))
+            for ref in sorted(refs_dir.glob("*.md")):
+                rel = ref.relative_to(root).as_posix()
+                if rel not in linked and rel not in text:
+                    errors.append(f"SKILL.md does not mention reference doc: {rel} (add a link or `{rel}` in the 参考文档 table)")
+
     readme = root / "README.md"
     if readme.exists():
         text = readme.read_text(encoding="utf-8")

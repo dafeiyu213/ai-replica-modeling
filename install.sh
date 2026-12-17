@@ -22,7 +22,7 @@ while [ $# -gt 0 ]; do
     --dir)    BASE="${2:?--dir needs a path}"; shift 2 ;;
     --update) UPDATE_ONLY=1; shift ;;
     -h|--help)
-      sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -42,7 +42,8 @@ clone() {
       return 0
     fi
     echo "clone attempt ${attempt} failed, retrying..." >&2
-    rm -rf "$TARGET"
+    # Never delete $TARGET here: git cleans up its own partial clone, and the
+    # target may have been an empty directory supplied by the user.
     sleep 2
   done
   echo "clone failed after 3 attempts" >&2
@@ -51,9 +52,10 @@ clone() {
 
 if [ -d "$TARGET/.git" ]; then
   echo "updating existing install: $TARGET"
-  git -C "$TARGET" -c http.sslBackend=openssl -c http.version=HTTP/1.1 pull --ff-only || {
+  if ! git -C "$TARGET" -c http.sslBackend=openssl -c http.version=HTTP/1.1 pull --ff-only; then
     echo "pull failed, keeping current copy (nothing deleted)" >&2
-  }
+    exit 1
+  fi
 elif [ -d "$TARGET" ] && [ -n "$(ls -A "$TARGET" 2>/dev/null || true)" ]; then
   echo "refuse: $TARGET exists and is not a git checkout" >&2
   echo "move it away first, or use --dir to install elsewhere" >&2

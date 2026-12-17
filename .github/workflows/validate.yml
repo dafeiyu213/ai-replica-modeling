@@ -23,7 +23,12 @@ jobs:
         run: python -m py_compile scripts/*.py
 
       - name: Shell syntax
-        run: bash -n install.sh
+        run: |
+          bash -n install.sh
+          if bash install.sh --help | grep -q "set -euo pipefail"; then
+            echo "install.sh --help leaks script body" >&2
+            exit 1
+          fi
 
       - name: Diagram is up to date
         run: |
@@ -72,6 +77,8 @@ jobs:
           PY
 
           printf 'front_01.jpg,0,-2,62,1.6,22,photo,A,front facade\n' >> "$WORK/demo/refs/manifest.csv"
+          # a B-grade ref named a.png must not match the anchor suffix in front_01/A
+          printf 'a.png,0,0,50,1.5,10,photo,B,decoy matching an anchor suffix\n' >> "$WORK/demo/refs/manifest.csv"
           printf 'DEMO_WALL_S,south wall,STRU,1,25x0.3x11.1,front_01/A,concrete,10,todo,4000\n' >> "$WORK/demo/parts.csv"
 
           # with evidence: must PASS (exit 0)
@@ -80,6 +87,46 @@ jobs:
           python scripts/bump_version.py "$WORK/demo" --note "ci smoke" --no-copy
           grep -q "ci smoke" "$WORK/demo/CHANGELOG.md"
           grep -q '"version": 1' "$WORK/demo/manifest.json"
+
+          # snapshot paths must stay reusable on the next bump
+          mkdir -p "$WORK/demo/build"
+          printf 'v1' > "$WORK/demo/build/model.glb"
+          python - "$WORK/demo/manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          m = json.loads(p.read_text(encoding="utf-8"))
+          m["artifacts"] = ["build/model.glb"]
+          p.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          python scripts/bump_version.py "$WORK/demo" --note "snapshot smoke" --artifact build/model.glb
+          test -f "$WORK/demo/versions/v2/model.glb"
+          grep -q '"build/model.glb"' "$WORK/demo/manifest.json"
+          python scripts/bump_version.py "$WORK/demo" --note "second snapshot smoke"
+          test -f "$WORK/demo/versions/v3/model.glb"
+
+          # malformed manifests must exit 2 instead of crashing
+          printf '[]' > "$WORK/demo/manifest.json"
+          set +e
+          python scripts/bump_version.py "$WORK/demo" --note "bad manifest"
+          code=$?
+          set -e
+          test "$code" -eq 2
+          printf '{"version": "abc"}' > "$WORK/demo/manifest.json"
+          set +e
+          python scripts/bump_version.py "$WORK/demo" --note "bad version"
+          code=$?
+          set -e
+          test "$code" -eq 2
+          echo "malformed manifest handling confirmed"
+
+          # audit must also fail cleanly (exit 2) on a malformed manifest
+          set +e
+          python scripts/audit_verification.py "$WORK/demo"
+          code=$?
+          set -e
+          test "$code" -eq 2
+          echo "audit malformed manifest handling confirmed"
 
       - name: Audit must fail on missing evidence
         run: |
@@ -92,6 +139,83 @@ jobs:
           set -e
           test "$code" -eq 1
           echo "exit code 1 on empty evidence: confirmed"
+
+      - name: Character mode smoke test
+        run: |
+          set -e
+          WORK="$(mktemp -d)"
+          python scripts/init_project.py "$WORK/hero" --name hero --kind character --unit m
+          test -f "$WORK/hero/manifest.json"
+          test -f "$WORK/hero/rig/README.md"
+          test -d "$WORK/hero/cloth"
+          python - "$WORK/hero" <<'PY'
+          import json, struct, sys, zlib
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          views = manifest["required_views"]
+          out = root / "shots"
+          out.mkdir(exist_ok=True)
+
+          def png(path, w=64, h=36):
+              raw = b"".join(b"\x00" + b"\x80\x90\xa0" * w for _ in range(h))
+              def chunk(tag, data):
+                  body = tag + data
+                  return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+              ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
+              path.write_bytes(
+                  b"\x89PNG\r\n\x1a\n"
+                  + chunk(b"IHDR", ihdr)
+                  + chunk(b"IDAT", zlib.compress(raw))
+                  + chunk(b"IEND", b"")
+              )
+
+          for i, v in enumerate(views, 1):
+              png(out / f"v0_{i:02d}_{v}.png")
+          k = len(views) + 1
+          while k <= manifest["shots_required"]:
+              png(out / f"v0_{k:02d}_face.png")
+              k += 1
+          PY
+          printf 'hero_front.png,0,0,50,1.0,4.0,photo,A,front full body\n' >> "$WORK/hero/refs/manifest.csv"
+          python - "$WORK/hero/parts.csv" <<'PY'
+          import sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          rows = p.read_text(encoding="utf-8")
+          rows += "\n".join([
+              "CHR_HEAD,head,HEAD,1,0.24x0.20x0.28,front/A,skin,10,todo,,22000,Head,rig",
+              "CHR_TORSO,torso,TORSO,1,0.38x0.24x0.52,front/A,skin,11,todo,,14000,Spine,rig",
+              "CHR_ARM_L,left arm,ARM,1,0.62x0.14x0.14,front/A,skin,12,todo,,7000,UpperArm.L,rig",
+              "CHR_ARM_R,right arm,ARM,1,0.62x0.14x0.14,front/A,skin,12,todo,,7000,UpperArm.R,rig",
+              "CHR_HAND_L,left hand,HAND,1,0.20x0.09x0.05,front/A,skin,13,todo,,5000,Hand.L,rig",
+              "CHR_HAND_R,right hand,HAND,1,0.20x0.09x0.05,front/A,skin,13,todo,,5000,Hand.R,rig",
+              "CHR_LEG_L,left leg,LEG,1,0.92x0.16x0.18,side/A,skin,14,todo,,8000,UpperLeg.L,rig",
+              "CHR_LEG_R,right leg,LEG,1,0.92x0.16x0.18,side/A,skin,14,todo,,8000,UpperLeg.R,rig",
+              "CHR_CLOTH_COAT,coat,CLOTH,1,0.46x0.28x0.78,front/A,wool,30,todo,,20000,Spine,cloth",
+          ]) + "\n"
+          p.write_text(rows, encoding="utf-8")
+          PY
+          python scripts/audit_verification.py "$WORK/hero"
+          grep -q "人物模式人工" "$WORK/hero/reports/verification_v0.md"
+
+          # B-grade references must not be used as size sources
+          printf 'bad_ref.png,0,0,50,1.0,4.0,photo,B,outline only\n' >> "$WORK/hero/refs/manifest.csv"
+          printf 'CHR_ACC_BAD,bad acc,ACC,1,0.10x0.05x0.05,refs/bad_ref/A,metal,40,todo,,100,Hand.R,rigid\n' >> "$WORK/hero/parts.csv"
+          set +e
+          python scripts/audit_verification.py "$WORK/hero"
+          code=$?
+          set -e
+          test "$code" -eq 1
+          # plain image-id form must be rejected too
+          sed -i 's#refs/bad_ref/A#bad_ref#' "$WORK/hero/parts.csv"
+          set +e
+          python scripts/audit_verification.py "$WORK/hero"
+          code=$?
+          set -e
+          test "$code" -eq 1
+          echo "B/C-grade source rejection confirmed"
+          echo "character mode smoke test passed"
 
       - name: Report
         run: echo "skill package validated"
